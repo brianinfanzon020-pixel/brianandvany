@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Escolar — Tablero Kanban</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📚 Agenda Escolar</h1>
+    <p>Organiza tus tareas con el tablero Kanban</p>
+  </header>
+
+  <section class="formulario">
+    <h2>+ Nueva tarea</h2>
+
+    <div class="fila">
+      <input type="text" id="input-nombre" placeholder="Nombre de la tarea">
+      <input type="text" id="input-materia" placeholder="Materia (ej: Matemáticas)">
+    </div>
+
+    <div class="fila">
+      <input type="date" id="input-fecha">
+
+      <select id="input-prioridad">
+        <option value="alta">🔴 Prioridad Alta</option>
+        <option value="media" selected>🟡 Prioridad Media</option>
+        <option value="baja">🟢 Prioridad Baja</option>
+      </select>
+    </div>
+
+    <button class="btn-agregar" onclick="agregarTarea()">
+      Agregar Tarea
+    </button>
+  </section>
+
+  <div class="json-controles">
+    <button class="btn-exportar" onclick="exportarJSON()">📤 Exportar JSON</button>
+    <label class="btn-importar">
+      📥 Importar JSON
+      <input type="file" id="input-json" accept=".json" onchange="importarJSON(event)" style="display:none">
+    </label>
+    <button class="btn-limpiar" onclick="limpiarDatos()">🗑 Limpiar todo</button>
+  </div>
+
+  <div class="filtros">
+    <select id="filtro-materia">
+      <option value="">Todas las materias</option>
+    </select>
+
+    <select id="filtro-orden">
+      <option value="">Sin ordenar</option>
+      <option value="urgente">⏰ Más urgente primero</option>
+      <option value="prioridad">🔴 Por prioridad</option>
+    </select>
+  </div>
+
+  <div class="kanban">
+
+    <div class="columna col-porhacer">
+      <div class="columna-titulo">
+        <div class="punto"></div>
+        <h3>Por hacer</h3>
+        <span class="contador-col" id="cnt-porhacer">0</span>
+      </div>
+      <div id="col-porhacer"></div>
+    </div>
+
+    <div class="columna col-enproceso">
+      <div class="columna-titulo">
+        <div class="punto"></div>
+        <h3>En proceso</h3>
+        <span class="contador-col" id="cnt-enproceso">0</span>
+      </div>
+      <div id="col-enproceso"></div>
+    </div>
+
+    <div class="columna col-terminado">
+      <div class="columna-titulo">
+        <div class="punto"></div>
+        <h3>Terminado</h3>
+        <span class="contador-col" id="cnt-terminado">0</span>
+      </div>
+      <div id="col-terminado"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

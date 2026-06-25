@@ -1,0 +1,37 @@
+{
+  "idContador": 5,
+  "tareas": [
+    {
+      "id": 1,
+      "nombre": "Resolver ejercicios de integrales",
+      "materia": "Matemáticas",
+      "fecha": "2026-06-18",
+      "prioridad": "alta",
+      "columna": "porhacer"
+    },
+    {
+      "id": 2,
+      "nombre": "Leer capítulo 5 de Biología",
+      "materia": "Biología",
+      "fecha": "2026-06-21",
+      "prioridad": "media",
+      "columna": "porhacer"
+    },
+    {
+      "id": 3,
+      "nombre": "Escribir ensayo de Historia",
+      "materia": "Historia",
+      "fecha": "2026-06-19",
+      "prioridad": "alta",
+      "columna": "enproceso"
+    },
+    {
+      "id": 4,
+      "nombre": "Práctica de laboratorio de Química",
+      "materia": "Química",
+      "fecha": "2026-06-24",
+      "prioridad": "baja",
+      "columna": "terminado"
+    }
+  ]
+}
